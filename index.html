@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa de Linha • Artesanato em tecido</title>
+<meta name="theme-color" content="#fffaf2">
+<meta name="description" content="Descubra peças em tecido para a cozinha e o lavabo. Explore os detalhes da costura, guarde suas favoritas e compartilhe a seleção.">
+<meta property="og:title" content="Casa de Linha • Artesanato em tecido">
+<meta property="og:description" content="Uma coleção de flores, laços e pequenos detalhes para a sua casa.">
+<meta property="og:image" content="https://braudock.github.io/casa-de-linha/img/capa.webp">
+<link rel="icon" href="img/casa.webp">
+<link rel="preload" as="font" href="font/Fraunces_400Regular.woff" type="font/woff" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script defer src="vitrine.js"></script>
+</head>
+<body id="inicio">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<defs>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M20.3 4.9a5.35 5.35 0 0 0-7.55 0L12 5.7l-.75-.8a5.34 5.34 0 0 0-7.55 7.55l8.3 8.2 8.3-8.2a5.34 5.34 0 0 0 0-7.55Z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.6"/><path d="m16 16 5.5 5.5"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></symbol>
+<symbol id="kitchen" viewBox="0 0 24 24"><path d="M4 10v7q0 3 3 3h10q3 0 3-3v-7M1 12h3m16 0h3M2 9h20M4 9q1-4 8-4t8 4M10 5V3h4v2"/></symbol>
+<symbol id="bath" viewBox="0 0 24 24"><path d="M3 12h18q0 7-5 7H8q-5 0-5-7ZM1 12h22M5 12V5a2.5 2.5 0 0 1 5 0v1M8 6h4M7 19l-1 2m11-2 1 2"/></symbol>
+<symbol id="sprig" viewBox="0 0 50 30">
+<g fill="currentColor" stroke="none"><path d="M32 21Q20 19 21 6q9 4 11 15M23 17Q10 18 5 8q13-2 18 9M30 20Q18 17 14 26q11 1 16-6M40 23Q30 20 34 10q7 6 6 13"/><circle cx="14" cy="5" r="2.6" fill="#b54436"/></g>
+<path d="M14 13Q29 20 48 25" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+</defs></svg>
+<header><div class="wrap bar">
+<a class="brand" href="#inicio"><img src="img/casa.webp" alt="" width="62" height="62"><span>Casa de Linha<small>Artesanato em tecido</small></span></a>
+<nav aria-label="Navegação principal" id="nav">
+<a href="#inicio" aria-current="location">Início</a><a href="#colecao">Coleção</a><a href="#atelie">O ateliê</a>
+</nav>
+<div class="actions">
+<button class="icon" id="buscar" aria-label="Buscar peças"><svg><use href="#search"/></svg></button>
+<button id="favoritos"><svg><use href="#heart"/></svg><span>Favoritos</span><b hidden>0</b></button>
+<button class="icon" id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 5H22M2 12H22M2 19H22"/></svg></button>
+</div></div></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<img class="cover" src="img/capa.webp" fetchpriority="high" alt="Descanso de panela com bule de tecido, laço xadrez e flores vermelhas sobre a mesa de madeira">
+<div class="wrap"><div class="headline">
+<div class="tag"><svg><use href="#sprig"/></svg>Costura criativa<svg><use href="#sprig"/></svg></div>
+<h1 id="title">Feito à mão,<br><em>com afeto.</em><svg class="thread" viewBox="0 0 142 84" aria-hidden="true">
+<path d="M3 69C25 66 33 30 56 40S48 79 43 56S72 5 94 31" fill="none" stroke-dasharray="4 5" stroke-width="2" stroke-linecap="round"/>
+<path d="M101 52C90 42 73 21 85 15Q94 10 102 27C107 7 126 4 125 18C124 30 109 43 101 52Z" fill="none" stroke-width="3.4" stroke-linejoin="round" transform="rotate(13 102 30)"/>
+</svg></h1>
+<p>Peças artesanais em tecido para deixar sua cozinha e seu lavabo ainda mais aconchegantes.</p>
+<a href="#colecao" class="btn">Explorar coleção <svg><use href="#arrow"/></svg></a>
+</div></div>
+</section>
+<section id="colecao" class="wrap gallery" aria-labelledby="our">
+<div class="top"><h2 id="our">Nossa coleção</h2>
+<div class="filters" role="group" aria-label="Filtrar por ambiente">
+<button data-filter="Todas" aria-pressed="true">Todas</button>
+<button data-filter="Cozinha" aria-pressed="false"><svg><use href="#kitchen"/></svg>Cozinha</button>
+<button data-filter="Lavabo" aria-pressed="false"><svg><use href="#bath"/></svg>Lavabo</button>
+</div></div>
+<div class="search" hidden><svg><use href="#search"/></svg><input type="search" aria-label="Buscar na coleção" placeholder="Busque por peça ou detalhe, como bule ou flores" maxlength="80"><button aria-label="Fechar busca" class="icon"><svg><use href="#close"/></svg></button></div>
+<div class="grid" id="grid" aria-live="polite"></div>
+<noscript>Ative o JavaScript para explorar a coleção e salvar suas peças favoritas.</noscript>
+</section>
+<section id="atelie"><div class="wrap story"><div class="photo"><img loading="lazy" src="img/peca-7.webp" alt="Base de tecido matelassê ao lado de tesoura, linha e fita xadrez"></div>
+<div><div class="tag">O ateliê</div><h2>Um laço, uma flor<br><em>e um pouco de casa.</em></h2>
+<p>A primeira ideia foi deixar a casa mais aconchegante. Tudo começou com uma base redonda de tecido e algumas linhas de costura. Um recorte no centro virou lugar para pendurar a toalha.</p><p>Na cozinha, as flores são vermelhas. No lavabo, ganham tons de café e creme. O laço xadrez une as duas coleções.</p>
+<button class="link" id="bastidores">Ver a costura de perto <svg><use href="#arrow"/></svg></button></div></div></section>
+</main>
+<footer class="wrap"><a class="brand" href="#inicio"><img src="img/casa.webp" width="43" height="43" alt="">Casa de Linha</a><p>Imagens ilustrativas criadas com IA. Veja a referência original em cada peça.</p><a href="#inicio">Voltar ao topo ↑</a></footer>
+<dialog id="modal" aria-labelledby="name"><button class="icon cross" autofocus aria-label="Fechar"><svg><use href="#close"/></svg></button><div id="content"></div></dialog>
+<div role="status" id="status"></div>
+</body></html>
