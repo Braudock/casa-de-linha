@@ -24,9 +24,11 @@ const pieces=[
  ['Porta-guardanapo Limão','Mesa posta','Um limão amarelo com uma folha verde de nervuras marcadas enfeita a base redonda. A borda vazada deixa o tecido aparecer entre os arabescos.'],
  ['Porta-guardanapo Pizza','Mesa posta','Uma fatia de pizza em miniatura para a noite de pizza em casa. Rodelas vermelhas, azeitonas verdes e anéis de cebola dão cor à peça.'],
  ['Porta-guardanapo Cachorro-quente','Mesa posta','Um fio de mostarda em zigue-zague atravessa o cachorro-quente em miniatura. A base tem cantos arredondados e recortes em forma de coração.'],
- ['Porta-guardanapo Costela-de-adão','Mesa posta','A folha verde em relevo acompanha o contorno da base. Toques dourados realçam as pontas e os recortes da costela-de-adão.']
+ ['Porta-guardanapo Costela-de-adão','Mesa posta','A folha verde em relevo acompanha o contorno da base. Toques dourados realçam as pontas e os recortes da costela-de-adão.'],
+ ['Porta-guardanapo Coelho na Cenoura','Mesa posta','Um coelhinho de orelhas caídas apoia as patas nas folhas da cenoura. De lado, dá para ver a argola verde que prende o guardanapo.'],
+ ['Porta-guardanapo Hambúrguer','Mesa posta','O pão dourado tem pequenos grãos de gergelim. Na vista lateral aparecem as camadas do hambúrguer, com alface, tomate e cebola sobre a base vazada.']
 ].map(([name,room,desc,crop],id)=>({name,room,desc,crop,id}));
-const tablePieces=[18,19,20,21];
+const tablePieces=[22,23,18,19,20,21];
 const news=[...tablePieces,16,17,9,8,12,13,10,11,14,15];
 const wall={src:'img/trio-parede.webp',label:'Trio na parede',alt:'Os quadros de garfo, colher e faca juntos na parede da cozinha'};
 const alternate={
@@ -39,7 +41,7 @@ for(const id of tablePieces){
 function anglePicker(i){
  if(!alternate[i])return '';
  return `<div class="angles" role="group" aria-label="Escolher foto">
- <button data-angle="0" data-piece="${i}" aria-pressed="true">${tablePieces.includes(i)?'Frente':i===16?'Bandeja':'Quadro'}</button>
+ <button data-angle="0" data-piece="${i}" aria-pressed="true">${i===23?'De cima':tablePieces.includes(i)?'Frente':i===16?'Bandeja':'Quadro'}</button>
  <button data-angle="1" data-piece="${i}" aria-pressed="false">${alternate[i].label}</button></div>`;
 }
 function setAngle(i,second){

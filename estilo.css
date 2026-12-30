@@ -188,4 +188,6 @@ dialog:has(.film){width:min(94%,900px,112dvh)}
 .item-18 img,.item-19 img,.item-20 img,.item-21 img{object-fit:cover;object-position:center 66%}
 .item-20 img{object-position:center 48%}
 .item-21 img{object-position:center 70%}
+.item-22 img{object-fit:cover;object-position:center 56%}
+.item-23 img{object-fit:cover;object-position:center 41%}
 @media(min-width:1041px) and (max-width:1240px){.top{flex-direction:column;gap:22px}}
