@@ -18,9 +18,29 @@ const pieces=[
  ['Quadro Garfo','Cozinha','O garfo em silhueta preta e o coração vazado contrastam com o arabesco branco. Faz parte do trio de talheres.'],
  ['Quadro Colher','Cozinha','A colher de cabo torneado aparece sobre uma faixa branca. O fundo escuro traz pequenos desenhos de cozinha. Faz parte do trio de talheres.'],
  ['Porta-chaves Lar Doce Lar','Decoração','Uma porta amarela, uma janela com samambaias e uma plaquinha de boas-vindas formam a fachada em miniatura. A moldura tem dois ganchos para chaves.'],
- ['Quadro Mulher e Vasos','Decoração','Dois vasos em relevo com flores secas acompanham a figura de uma mulher que equilibra um cesto. A moldura reúne estampas em azul, ocre e terracota.']
+ ['Quadro Mulher e Vasos','Decoração','Dois vasos em relevo com flores secas acompanham a figura de uma mulher que equilibra um cesto. A moldura reúne estampas em azul, ocre e terracota.'],
+ ['Boneca Pausa para o Café','Cozinha','De olhos fechados e com a cabeça apoiada na mão, a boneca segura uma xícara com um coração. O laço dourado se destaca entre os cabelos cinza.'],
+ ['Quadro Café com Corações','Cozinha','Um bule rosa com estampa floral derrama grãos de café sobre três xícaras empilhadas. Corações em relevo, uma etiqueta e um bolinho completam a cena.']
 ].map(([name,room,desc,crop],id)=>({name,room,desc,crop,id}));
-const news=[9,14,15,8,11,12,10,13];
+const news=[16,17,9,8,12,13,10,11,14,15];
+const wall={src:'img/trio-parede.webp',label:'Trio na parede',alt:'Os quadros de garfo, colher e faca juntos na parede da cozinha'};
+const alternate={
+  10:wall,12:wall,13:wall,
+  16:{src:'img/cafe-detalhe.webp',label:'De perto',alt:'Detalhe do laço dourado da boneca e do coração na xícara'}
+};
+function anglePicker(i){
+ if(!alternate[i])return '';
+ return `<div class="angles" role="group" aria-label="Escolher foto">
+ <button data-angle="0" data-piece="${i}" aria-pressed="true">${i===16?'Bandeja':'Quadro'}</button>
+ <button data-angle="1" data-piece="${i}" aria-pressed="false">${alternate[i].label}</button></div>`;
+}
+function setAngle(i,second){
+ const main=$('.detail .pic img');
+ main.src=second?alternate[i].src:`img/peca-${i}.webp`;
+ main.alt=second?alternate[i].alt:pieces[i].name;
+ $('.detail .zoom').href=main.src;
+ $$('.angles button').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.angle)===Number(second))));
+}
 const order=[...news,0,1,3,2,4,5,6], key='casa-de-linha-v1';
 const modal=$('#modal'), content=$('#content'), statusBox=$('#status'), search=$('.search'), field=$('input');
 let filter='Todas',saved=new Set(),timer,view=null,previous=null,original=false;
@@ -78,7 +98,7 @@ function detail(i){
  show(`<div class="detail${news.includes(i)?' real':''}"><div class="pic">${photo(i)}</div><div class="text">
  ${previous?'<button class="link" data-back>← Voltar à seleção</button>':''}
  <span class="room">${p.room}</span><h2 id="name">${p.name}</h2><p>${p.desc}</p>
- ${news.includes(i)?`<a class="link" href="img/peca-${i}.webp" target="_blank" rel="noopener">Ampliar foto ↗</a>`:`<button class="link" data-switch="${i}">${original?'Ver imagem ilustrativa':'Ver referência original'}</button>`}
+ ${news.includes(i)?`${anglePicker(i)}<a class="link zoom" href="img/peca-${i}.webp" target="_blank" rel="noopener">Ampliar foto ↗</a>`:`<button class="link" data-switch="${i}">${original?'Ver imagem ilustrativa':'Ver referência original'}</button>`}
  ${i===7?'<button class="btn" data-reset>Ver coleção</button>':`<div class="tools"><button class="btn" data-like="${i}">${icon('heart')}<span></span></button><button class="icon" aria-label="Compartilhar peça" data-share="${i}">${icon('share')}</button></div>`}
  </div></div>`);
 }
@@ -98,10 +118,10 @@ function openFilm(){
  if(location.hash!=='#video'||modal.open)return;
  view='film';
  show(`<section class="film"><h2 id="name">Novidades do ateliê</h2>
- <video playsinline controls autoplay muted preload="metadata" aria-label="Vídeo sem som com as oito peças da coleção" aria-describedby="summary" src="colecao.mp4">Seu navegador não reproduz este vídeo.</video>
- <div class="foot"><a class="link" href="colecao.mp4" download="Casa-de-Linha.mp4">Baixar vídeo</a>
- <button class="btn" data-news>Ver as 8 peças</button></div>
- <p id="summary">Em 24 segundos, conheça o painel de café, o porta-filtro, o trio de talheres, o banheiro em miniatura, o quadro com vasos e o porta-chaves.</p></section>`);
+ <video playsinline controls autoplay muted preload="metadata" aria-label="Vídeo sem som com as dez novidades" aria-describedby="summary" src="colecao.mp4?v=3">Seu navegador não reproduz este vídeo.</video>
+ <div class="foot"><a class="link" href="colecao.mp4?v=3" download="Casa-de-Linha.mp4">Baixar vídeo</a>
+ <button class="btn" data-news>Ver as ${news.length} peças</button></div>
+ <p id="summary">Em 36 segundos, veja a boneca com laço dourado, os dois painéis de café, o porta-filtro, o trio de talheres, o banheiro em miniatura, o quadro com vasos e o porta-chaves.</p></section>`);
 }
 window.addEventListener('hashchange',()=>{
  if(location.hash==='#video')openFilm();
@@ -124,6 +144,7 @@ document.addEventListener('click',e=>{
  if(d.filter){filter=d.filter;render()}
  if('reset'in d){modal.close();filter='Todas';field.value='';search.hidden=true;render();$('#colecao').scrollIntoView()}
  if('id'in d)detail(+d.id);
+ if('angle'in d)setAngle(+d.piece,d.angle==='1');
  if('back'in d)list(previous.ids);
  if('switch'in d){original=!original;$('.detail .pic').innerHTML=photo(+d.switch);b.textContent=original?'Ver imagem ilustrativa':'Ver referência original'}
  if('like'in d){

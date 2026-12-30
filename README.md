@@ -4,7 +4,7 @@
 
 O catálogo abre em celulares e computadores, sem instalação. Filtre por ambiente, procure peças ou detalhes e toque no coração para salvar favoritos no navegador. O botão de compartilhamento cria um endereço com as peças selecionadas. Os favoritos não são enviados ao servidor.
 
-A vitrine tem 15 peças. As sete primeiras mantêm seus links e a opção de alternar entre ilustração e referência. As oito novidades usam fotos e podem ser ampliadas. O [vídeo de 24 segundos](https://braudock.github.io/casa-de-linha/#video) apresenta as oito fotos sem som. O identificador 7 corresponde aos bastidores da costura. A vitrine não processa vendas.
+A vitrine tem 17 peças. As sete primeiras mantêm seus links e a opção de alternar entre ilustração e referência. As dez novidades usam fotos e podem ser ampliadas. O [vídeo de 36 segundos](https://braudock.github.io/casa-de-linha/#video) apresenta as doze fotos sem som. A boneca e os três quadros de talheres permitem alternar entre dois enquadramentos. O identificador 7 corresponde aos bastidores da costura. A vitrine não processa vendas.
 
 ## Desenvolvimento
 

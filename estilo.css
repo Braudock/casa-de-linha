@@ -171,3 +171,16 @@ dialog:has(.film){width:min(94%,900px,112dvh)}
  .ctas{gap:12px}.headline .ctas .btn{padding-inline:14px;font-size:14px;gap:5px}.watch{font-size:14px}
  .filters button{padding:5px 10px;font-size:13px}
 }
+/* Fotos do cantinho do café e do trio de talheres */
+.item-16 img,.item-17 img{height:117%;top:-8%;position:relative}
+.angles{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.angles button{padding:8px 16px;border-radius:26px;font-size:14px;min-height:42px;border:1px solid var(--line)}
+.angles button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.angles button[aria-pressed=false]:hover{background:#f6e8dc}
+@media(max-width:700px){
+ .real:has(.angles) .pic{height:min(90vw,37dvh)}
+ .real:has(.angles) .text{padding-top:16px}
+ .real .link.zoom{margin-bottom:14px}
+ .angles button{padding-inline:13px}
+ .foot .btn{padding-inline:12px}
+}
