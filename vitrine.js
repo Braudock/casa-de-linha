@@ -20,18 +20,26 @@ const pieces=[
  ['Porta-chaves Lar Doce Lar','Decoração','Uma porta amarela, uma janela com samambaias e uma plaquinha de boas-vindas formam a fachada em miniatura. A moldura tem dois ganchos para chaves.'],
  ['Quadro Mulher e Vasos','Decoração','Dois vasos em relevo com flores secas acompanham a figura de uma mulher que equilibra um cesto. A moldura reúne estampas em azul, ocre e terracota.'],
  ['Boneca Pausa para o Café','Cozinha','De olhos fechados e com a cabeça apoiada na mão, a boneca segura uma xícara com um coração. O laço dourado se destaca entre os cabelos cinza.'],
- ['Quadro Café com Corações','Cozinha','Um bule rosa com estampa floral derrama grãos de café sobre três xícaras empilhadas. Corações em relevo, uma etiqueta e um bolinho completam a cena.']
+ ['Quadro Café com Corações','Cozinha','Um bule rosa com estampa floral derrama grãos de café sobre três xícaras empilhadas. Corações em relevo, uma etiqueta e um bolinho completam a cena.'],
+ ['Porta-guardanapo Limão','Mesa posta','Um limão amarelo com uma folha verde de nervuras marcadas enfeita a base redonda. A borda vazada deixa o tecido aparecer entre os arabescos.'],
+ ['Porta-guardanapo Pizza','Mesa posta','Uma fatia de pizza em miniatura para a noite de pizza em casa. Rodelas vermelhas, azeitonas verdes e anéis de cebola dão cor à peça.'],
+ ['Porta-guardanapo Cachorro-quente','Mesa posta','Um fio de mostarda em zigue-zague atravessa o cachorro-quente em miniatura. A base tem cantos arredondados e recortes em forma de coração.'],
+ ['Porta-guardanapo Costela-de-adão','Mesa posta','A folha verde em relevo acompanha o contorno da base. Toques dourados realçam as pontas e os recortes da costela-de-adão.']
 ].map(([name,room,desc,crop],id)=>({name,room,desc,crop,id}));
-const news=[16,17,9,8,12,13,10,11,14,15];
+const tablePieces=[18,19,20,21];
+const news=[...tablePieces,16,17,9,8,12,13,10,11,14,15];
 const wall={src:'img/trio-parede.webp',label:'Trio na parede',alt:'Os quadros de garfo, colher e faca juntos na parede da cozinha'};
 const alternate={
   10:wall,12:wall,13:wall,
   16:{src:'img/cafe-detalhe.webp',label:'De perto',alt:'Detalhe do laço dourado da boneca e do coração na xícara'}
 };
+for(const id of tablePieces){
+ alternate[id]={src:`img/peca-${id}-lateral.webp`,label:'Lateral',alt:`${pieces[id].name} de lado, com a argola em volta do tecido`};
+}
 function anglePicker(i){
  if(!alternate[i])return '';
  return `<div class="angles" role="group" aria-label="Escolher foto">
- <button data-angle="0" data-piece="${i}" aria-pressed="true">${i===16?'Bandeja':'Quadro'}</button>
+ <button data-angle="0" data-piece="${i}" aria-pressed="true">${tablePieces.includes(i)?'Frente':i===16?'Bandeja':'Quadro'}</button>
  <button data-angle="1" data-piece="${i}" aria-pressed="false">${alternate[i].label}</button></div>`;
 }
 function setAngle(i,second){
@@ -120,7 +128,7 @@ function openFilm(){
  show(`<section class="film"><h2 id="name">Novidades do ateliê</h2>
  <video playsinline controls autoplay muted preload="metadata" aria-label="Vídeo sem som com as dez novidades" aria-describedby="summary" src="colecao.mp4?v=3">Seu navegador não reproduz este vídeo.</video>
  <div class="foot"><a class="link" href="colecao.mp4?v=3" download="Casa-de-Linha.mp4">Baixar vídeo</a>
- <button class="btn" data-news>Ver as ${news.length} peças</button></div>
+ <button class="btn" data-news>Ver todas as novidades</button></div>
  <p id="summary">Em 36 segundos, veja a boneca com laço dourado, os dois painéis de café, o porta-filtro, o trio de talheres, o banheiro em miniatura, o quadro com vasos e o porta-chaves.</p></section>`);
 }
 window.addEventListener('hashchange',()=>{
@@ -171,4 +179,11 @@ function current(){
 window.addEventListener('scroll',current,{passive:true});
 render();current();
 const selection=[...new Set((new URLSearchParams(location.search).get('pecas')||'').split(',').filter(n=>/^(0|[1-9]\d?)$/.test(n)).map(Number).filter(i=>order.includes(i)))];
-if(location.hash==='#novidades'){filter='Novidades';render();$('#colecao').scrollIntoView({behavior:'instant'})}else if(location.hash==='#video')openFilm();else if(selection.length===1)detail(selection[0]);else if(selection.length)list(selection);
+function openCategory(){
+ if(!['#novidades','#mesa-posta'].includes(location.hash))return;
+ if(modal.open)modal.close();
+ filter=location.hash==='#mesa-posta'?'Mesa posta':'Novidades';
+ field.value='';search.hidden=true;render();$('#colecao').scrollIntoView({behavior:'instant'});
+}
+window.addEventListener('hashchange',openCategory);
+if(location.hash==='#video')openFilm();else if(selection.length===1)detail(selection[0]);else if(selection.length)list(selection);else openCategory();
