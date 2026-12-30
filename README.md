@@ -1,10 +1,10 @@
 # Casa de Linha
 
-[Vitrine de artesanato em tecido](https://braudock.github.io/casa-de-linha/)
+[Vitrine de artesanato para casa](https://braudock.github.io/casa-de-linha/)
 
 O catálogo abre em celulares e computadores, sem instalação. Filtre por ambiente, procure peças ou detalhes e toque no coração para salvar favoritos no navegador. O botão de compartilhamento cria um endereço com as peças selecionadas. Os favoritos não são enviados ao servidor.
 
-As imagens de ambientação foram criadas com IA a partir das referências. Cada peça permite alternar para a imagem de referência. A vitrine não processa vendas.
+A vitrine tem 15 peças. As sete primeiras mantêm seus links e a opção de alternar entre ilustração e referência. As oito novidades usam fotos e podem ser ampliadas. O [vídeo de 24 segundos](https://braudock.github.io/casa-de-linha/#video) apresenta as oito fotos sem som. O identificador 7 corresponde aos bastidores da costura. A vitrine não processa vendas.
 
 ## Desenvolvimento
 

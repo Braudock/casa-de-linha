@@ -10,9 +10,18 @@ const pieces=[
  ['Porta-toalha de lavabo','Lavabo','Flores em tons de café e creme enfeitam a argola. A faixa xadrez com coração na toalha acompanha o acabamento da peça.',[194,573,239,262]],
  ['Porta-papel duplo','Lavabo','Duas argolas de tecido acomodam os rolos na vertical. Pequenos laços e flores acompanham cada uma delas.',[440,822,235,231]],
  ['Capa para tampa do vaso','Lavabo','Costuras em círculos desenham a capa acolchoada. O babado xadrez contorna a peça e combina com o laço e as flores.',[194,842,239,210]],
- ['Ponto a ponto','O ateliê','Antes das flores e dos laços, a costura forma pequenos gomos. No centro, o tecido franzido dá forma à argola que vai receber a toalha.',[194,1062,481,473]]
+ ['Ponto a ponto','O ateliê','Antes das flores e dos laços, a costura forma pequenos gomos. No centro, o tecido franzido dá forma à argola que vai receber a toalha.',[194,1062,481,473]],
+ ['Porta-filtro Bule','Cozinha','A borda verde-água desenha o bico e a alça do bule. A abertura na parte de cima deixa os filtros de café à mão.'],
+ ['Painel Cantinho do Café','Cozinha','Um bule inclinado, xícaras e flores em relevo enfeitam o painel. Na base, dois ganchos ficam ao alcance da mão.'],
+ ['Quadro Faca','Cozinha','O cabo trabalhado da faca se destaca no fundo branco. Acima, um arabesco acompanha o recorte de coração. Faz parte do trio de talheres.'],
+ ['Banheiro em miniatura','Lavabo','Um lavabo emoldurado, com banheira, espelho e um pequeno lustre. Ao lado do tapete, repare no par de chinelos amarelos.'],
+ ['Quadro Garfo','Cozinha','O garfo em silhueta preta e o coração vazado contrastam com o arabesco branco. Faz parte do trio de talheres.'],
+ ['Quadro Colher','Cozinha','A colher de cabo torneado aparece sobre uma faixa branca. O fundo escuro traz pequenos desenhos de cozinha. Faz parte do trio de talheres.'],
+ ['Porta-chaves Lar Doce Lar','Decoração','Uma porta amarela, uma janela com samambaias e uma plaquinha de boas-vindas formam a fachada em miniatura. A moldura tem dois ganchos para chaves.'],
+ ['Quadro Mulher e Vasos','Decoração','Dois vasos em relevo com flores secas acompanham a figura de uma mulher que equilibra um cesto. A moldura reúne estampas em azul, ocre e terracota.']
 ].map(([name,room,desc,crop],id)=>({name,room,desc,crop,id}));
-const order=[0,1,3,2,4,5,6], key='casa-de-linha-v1';
+const news=[9,14,15,8,11,12,10,13];
+const order=[...news,0,1,3,2,4,5,6], key='casa-de-linha-v1';
 const modal=$('#modal'), content=$('#content'), statusBox=$('#status'), search=$('.search'), field=$('input');
 let filter='Todas',saved=new Set(),timer,view=null,previous=null,original=false;
 try{saved=new Set(JSON.parse(localStorage.getItem(key)||'[]').filter(i=>order.includes(i)))}catch{}
@@ -33,13 +42,14 @@ function labels(){
 }
 function card(i){
  const {name,room}=pieces[i];
- return `<article class="card"><button class="open" data-id="${i}" aria-label="Ver ${name}"><span class="pic"><img width="623" height="623" loading="lazy" src="img/peca-${i}.webp" alt="${name}"></span><span class="room">${room}</span><span class="title">${name}</span></button><button class="like" data-like="${i}">${icon('heart')}</button></article>`;
+ const isNew=news.includes(i);
+ return `<article class="card"><button class="open" data-id="${i}" aria-label="Ver ${name}"><span class="pic${isNew?' actual item-'+i:''}" style="--picture:url(img/peca-${i}.webp)"><img width="623" height="623" loading="lazy" src="img/peca-${i}.webp" alt="${name}"></span><span class="room">${room}${isNew?' <small>Nova</small>':''}</span><span class="title">${name}</span></button><button class="like" data-like="${i}">${icon('heart')}</button></article>`;
 }
 const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/-/g,' ');
 function render(){
  const ids=order.filter(i=>{
   const {name,room,desc}=pieces[i];
-  return (filter==='Todas'||filter===room)&&clean(field.value.trim()).split(/\s+/).every(w=>clean(name+' '+room+' '+desc).includes(w));
+  return (filter==='Todas'||filter===room||(filter==='Novidades'&&news.includes(i)))&&clean(field.value.trim()).split(/\s+/).every(w=>clean(name+' '+room+' '+desc).includes(w));
  });
  $('#grid').innerHTML=ids.map(card).join('')||'<div class="empty"><h3>Nenhuma peça encontrada</h3><p>Tente outro nome ou retire os filtros.</p><button class="btn" data-reset>Ver todas as peças</button></div>';
  $$('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));labels();
@@ -56,6 +66,7 @@ function list(ids=null){
  (current.length?`<p>${ids?'Toque no coração para guardar uma peça.':'As peças ficam salvas neste navegador.'}</p><div class="grid">${current.map(card).join('')}</div><button class="btn" data-share="${current.join(',')}">${icon('share')} Compartilhar seleção</button>`:`<div class="empty">${icon('heart')}<h3>Guarde as peças que você ama</h3><p>Toque no coração de uma peça para encontrá-la aqui.</p><button class="btn" data-reset>Explorar coleção</button></div>`)+'</div>');
 }
 function photo(i){
+ if(news.includes(i))return `<img src="img/peca-${i}.webp" alt="${pieces[i].name}">`;
  if(!original)return `<img src="img/peca-${i}.webp" alt="Imagem ilustrativa de ${pieces[i].name}">`;
  const [x,y,w,h]=pieces[i].crop;
  return `<svg class="ref" viewBox="${x} ${y} ${w} ${h}" role="img" aria-label="Referência original de ${pieces[i].name}"><clipPath id="crop"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><image clip-path="url(#crop)" width="709" height="1536" href="img/${pieces[i].room==='Cozinha'?'cozinha':'lavabo'}.webp"/></svg>`;
@@ -64,10 +75,10 @@ function detail(i){
  if(!modal.open)previous=null;
  view='piece';original=i===7;
  const p=pieces[i];
- show(`<div class="detail"><div class="pic">${photo(i)}</div><div class="text">
+ show(`<div class="detail${news.includes(i)?' real':''}"><div class="pic">${photo(i)}</div><div class="text">
  ${previous?'<button class="link" data-back>← Voltar à seleção</button>':''}
  <span class="room">${p.room}</span><h2 id="name">${p.name}</h2><p>${p.desc}</p>
- <button class="link" data-switch="${i}">${original?'Ver imagem ilustrativa':'Ver referência original'}</button>
+ ${news.includes(i)?`<a class="link" href="img/peca-${i}.webp" target="_blank" rel="noopener">Ampliar foto ↗</a>`:`<button class="link" data-switch="${i}">${original?'Ver imagem ilustrativa':'Ver referência original'}</button>`}
  ${i===7?'<button class="btn" data-reset>Ver coleção</button>':`<div class="tools"><button class="btn" data-like="${i}">${icon('heart')}<span></span></button><button class="icon" aria-label="Compartilhar peça" data-share="${i}">${icon('share')}</button></div>`}
  </div></div>`);
 }
@@ -83,6 +94,19 @@ async function share(ids){
   content.append(input);input.select();announce('Selecione e copie o link');
  }
 }
+function openFilm(){
+ if(location.hash!=='#video'||modal.open)return;
+ view='film';
+ show(`<section class="film"><h2 id="name">Novidades do ateliê</h2>
+ <video playsinline controls autoplay muted preload="metadata" aria-label="Vídeo sem som com as oito peças da coleção" aria-describedby="summary" src="colecao.mp4">Seu navegador não reproduz este vídeo.</video>
+ <div class="foot"><a class="link" href="colecao.mp4" download="Casa-de-Linha.mp4">Baixar vídeo</a>
+ <button class="btn" data-news>Ver as 8 peças</button></div>
+ <p id="summary">Em 24 segundos, conheça o painel de café, o porta-filtro, o trio de talheres, o banheiro em miniatura, o quadro com vasos e o porta-chaves.</p></section>`);
+}
+window.addEventListener('hashchange',()=>{
+ if(location.hash==='#video')openFilm();
+ else if(view==='film'&&modal.open)modal.close();
+});
 function menu(on){$('#nav').classList.toggle('visible',on);$('#menu').setAttribute('aria-expanded',String(on))}
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');
@@ -92,6 +116,7 @@ document.addEventListener('click',e=>{
  const d=b.dataset;
  if(b.id==='menu')menu(!$('#nav').classList.contains('visible'));
  if(b.id==='favoritos')list();
+ if('news'in d){modal.close();filter='Novidades';field.value='';search.hidden=true;render();$('#colecao').scrollIntoView()}
  if(b.id==='bastidores')detail(7);
  if(b.matches('.cross'))modal.close();
  if(b.id==='buscar'){search.hidden=false;filter='Todas';render();$('#colecao').scrollIntoView();field.focus({preventScroll:true})}
@@ -108,7 +133,12 @@ document.addEventListener('click',e=>{
  }
  if('share'in d)share(d.share);
 });
-modal.addEventListener('close',()=>{view=previous=null;content.innerHTML='';statusBox.textContent='';document.body.append(statusBox);
+modal.addEventListener('close',()=>{
+ if(view==='film'){
+  const film=$('video');if(film)film.pause();
+  if(location.hash==='#video')history.replaceState(null,'',location.pathname);
+ }
+ view=previous=null;content.innerHTML='';statusBox.textContent='';document.body.append(statusBox);
  if(location.search.includes('pecas='))history.replaceState(null,'',location.pathname+location.hash)
 });
 field.addEventListener('input',render);
@@ -119,5 +149,5 @@ function current(){
 }
 window.addEventListener('scroll',current,{passive:true});
 render();current();
-const selection=[...new Set((new URLSearchParams(location.search).get('pecas')||'').split(',').filter(n=>/^[0-6]$/.test(n)).map(Number))];
-if(selection.length===1)detail(selection[0]);else if(selection.length)list(selection);
+const selection=[...new Set((new URLSearchParams(location.search).get('pecas')||'').split(',').filter(n=>/^(0|[1-9]\d?)$/.test(n)).map(Number).filter(i=>order.includes(i)))];
+if(location.hash==='#novidades'){filter='Novidades';render();$('#colecao').scrollIntoView({behavior:'instant'})}else if(location.hash==='#video')openFilm();else if(selection.length===1)detail(selection[0]);else if(selection.length)list(selection);

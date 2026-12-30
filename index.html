@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Casa de Linha • Artesanato em tecido</title>
+<title>Casa de Linha • Artesanato para casa</title>
 <meta name="theme-color" content="#fffaf2">
-<meta name="description" content="Descubra peças em tecido para a cozinha e o lavabo. Explore os detalhes da costura, guarde suas favoritas e compartilhe a seleção.">
-<meta property="og:title" content="Casa de Linha • Artesanato em tecido">
+<meta name="description" content="Explore quadros, miniaturas e peças de costura para a cozinha, o lavabo e a entrada da casa. Salve e compartilhe suas favoritas.">
+<meta property="og:title" content="Casa de Linha • Artesanato para casa">
 <meta property="og:description" content="Uma coleção de flores, laços e pequenos detalhes para a sua casa.">
 <meta property="og:image" content="https://braudock.github.io/casa-de-linha/img/capa.webp">
 <link rel="icon" href="img/casa.webp">
 <link rel="preload" as="font" href="font/Fraunces_400Regular.woff" type="font/woff" crossorigin>
-<link rel="stylesheet" href="estilo.css">
-<script defer src="vitrine.js"></script>
+<link rel="stylesheet" href="estilo.css?v=2">
+<script defer src="vitrine.js?v=2"></script>
 </head>
 <body id="inicio">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -29,7 +29,7 @@
 <path d="M14 13Q29 20 48 25" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
 </defs></svg>
 <header><div class="wrap bar">
-<a class="brand" href="#inicio"><img src="img/casa.webp" alt="" width="62" height="62"><span>Casa de Linha<small>Artesanato em tecido</small></span></a>
+<a class="brand" href="#inicio"><img src="img/casa.webp" alt="" width="62" height="62"><span>Casa de Linha<small>Artesanato para casa</small></span></a>
 <nav aria-label="Navegação principal" id="nav">
 <a href="#inicio" aria-current="location">Início</a><a href="#colecao">Coleção</a><a href="#atelie">O ateliê</a>
 </nav>
@@ -42,21 +42,24 @@
 <section class="hero" aria-labelledby="title">
 <img class="cover" src="img/capa.webp" fetchpriority="high" alt="Descanso de panela com bule de tecido, laço xadrez e flores vermelhas sobre a mesa de madeira">
 <div class="wrap"><div class="headline">
-<div class="tag"><svg><use href="#sprig"/></svg>Costura criativa<svg><use href="#sprig"/></svg></div>
+<div class="tag"><svg><use href="#sprig"/></svg>Costura e decoração<svg><use href="#sprig"/></svg></div>
 <h1 id="title">Feito à mão,<br><em>com afeto.</em><svg class="thread" viewBox="0 0 142 84" aria-hidden="true">
 <path d="M3 69C25 66 33 30 56 40S48 79 43 56S72 5 94 31" fill="none" stroke-dasharray="4 5" stroke-width="2" stroke-linecap="round"/>
 <path d="M101 52C90 42 73 21 85 15Q94 10 102 27C107 7 126 4 125 18C124 30 109 43 101 52Z" fill="none" stroke-width="3.4" stroke-linejoin="round" transform="rotate(13 102 30)"/>
 </svg></h1>
-<p>Peças artesanais em tecido para deixar sua cozinha e seu lavabo ainda mais aconchegantes.</p>
-<a href="#colecao" class="btn">Explorar coleção <svg><use href="#arrow"/></svg></a>
+<p>Da mesa do café à porta de entrada, descubra peças feitas à mão para cada canto da casa.</p>
+<div class="ctas"><a href="#colecao" class="btn">Explorar coleção <svg><use href="#arrow"/></svg></a>
+<a class="watch" href="#video" aria-label="Ver vídeo das oito novidades, 24 segundos" aria-haspopup="dialog"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><path d="M11 8.8v10.4l8-5.2Z" fill="currentColor" stroke="none"/></svg>Ver vídeo</a></div>
 </div></div>
 </section>
 <section id="colecao" class="wrap gallery" aria-labelledby="our">
 <div class="top"><h2 id="our">Nossa coleção</h2>
-<div class="filters" role="group" aria-label="Filtrar por ambiente">
+<div class="filters" role="group" aria-label="Filtrar a coleção">
 <button data-filter="Todas" aria-pressed="true">Todas</button>
+<button data-filter="Novidades" aria-pressed="false">Novidades</button>
 <button data-filter="Cozinha" aria-pressed="false"><svg><use href="#kitchen"/></svg>Cozinha</button>
 <button data-filter="Lavabo" aria-pressed="false"><svg><use href="#bath"/></svg>Lavabo</button>
+<button data-filter="Decoração" aria-pressed="false">Decoração</button>
 </div></div>
 <div class="search" hidden><svg><use href="#search"/></svg><input type="search" aria-label="Buscar na coleção" placeholder="Busque por peça ou detalhe, como bule ou flores" maxlength="80"><button aria-label="Fechar busca" class="icon"><svg><use href="#close"/></svg></button></div>
 <div class="grid" id="grid" aria-live="polite"></div>
@@ -64,10 +67,10 @@
 </section>
 <section id="atelie"><div class="wrap story"><div class="photo"><img loading="lazy" src="img/peca-7.webp" alt="Base de tecido matelassê ao lado de tesoura, linha e fita xadrez"></div>
 <div><div class="tag">O ateliê</div><h2>Um laço, uma flor<br><em>e um pouco de casa.</em></h2>
-<p>A primeira ideia foi deixar a casa mais aconchegante. Tudo começou com uma base redonda de tecido e algumas linhas de costura. Um recorte no centro virou lugar para pendurar a toalha.</p><p>Na cozinha, as flores são vermelhas. No lavabo, ganham tons de café e creme. O laço xadrez une as duas coleções.</p>
+<p>A primeira ideia foi deixar a casa mais aconchegante. Tudo começou com uma base redonda de tecido e algumas linhas de costura. Um recorte no centro virou lugar para pendurar a toalha.</p><p>O xadrez dos laços também aparece nas xícaras do painel de café. Nas miniaturas, vale olhar bem de perto para descobrir as flores, as toalhinhas e até um par de chinelos.</p>
 <button class="link" id="bastidores">Ver a costura de perto <svg><use href="#arrow"/></svg></button></div></div></section>
 </main>
-<footer class="wrap"><a class="brand" href="#inicio"><img src="img/casa.webp" width="43" height="43" alt="">Casa de Linha</a><p>Imagens ilustrativas criadas com IA. Veja a referência original em cada peça.</p><a href="#inicio">Voltar ao topo ↑</a></footer>
+<footer class="wrap"><a class="brand" href="#inicio"><img src="img/casa.webp" width="43" height="43" alt="">Casa de Linha</a><p>As novidades mostram as peças fotografadas. A capa e as ilustrações da coleção de costura foram criadas com IA.</p><a href="#inicio">Voltar ao topo ↑</a></footer>
 <dialog id="modal" aria-labelledby="name"><button class="icon cross" autofocus aria-label="Fechar"><svg><use href="#close"/></svg></button><div id="content"></div></dialog>
 <div role="status" id="status"></div>
 </body></html>
